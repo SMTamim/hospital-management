@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prescriptions - CarePoint Hospital</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+        <h2 style="color:var(--primary);margin-bottom:12px;">My Prescriptions</h2>
+        <div id="msg" class="msg" style="display:none;"></div>
+        <div id="prescList"></div>
+      </div>
+    </div>
+  </div>
+  <script src="../common.js"></script>
+  <script src="prescriptions.js"></script>
+  <script>
+    const u = requireAuth('patient'); if (u) { renderSidebar('patient'); renderTopbar('Prescriptions'); }
+  </script>
+</body>
+</html>
