@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients - CarePoint Hospital</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <div class="topbar" id="topbar"></div>
+      <div class="content">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+            <h2 style="color:var(--primary);">Patients</h2>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="searchInput" placeholder="Search name or phone" oninput="renderPatients()">
+              <button class="btn btn-primary" onclick="openPatientModal()">Add Patient</button>
+            </div>
+          </div>
+          <div id="msg" class="msg" style="display:none;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Phone</th><th>Gender</th><th>DOB</th><th>Blood Group</th><th>Action</th></tr></thead>
+              <tbody id="patientTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="patientModal">
+    <div class="modal">
+      <h3 style="margin-bottom:12px;" id="patientModalTitle">Add Patient</h3>
+      <input type="hidden" id="patientId">
+      <div class="form-group"><label>Name</label><input type="text" id="pname"></div>
+      <div class="form-group"><label>Phone</label><input type="text" id="pphone"></div>
+      <div class="form-group"><label>Gender</label><select id="pgender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div class="form-group"><label>Date of Birth</label><input type="date" id="pdob"></div>
+      <div class="form-group"><label>Blood Group</label><input type="text" id="pblood"></div>
+      <div class="form-group"><label>Address</label><textarea id="paddress" rows="2"></textarea></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn" onclick="closePatientModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="savePatient()">Save</button>
+      </div>
+    </div>
+  </div>
+  <script src="../common.js"></script>
+  <script src="patients.js"></script>
+  <script>
+    const u = requireAuth('admin'); if (u) { renderSidebar('admin'); renderTopbar('Patients'); }
+  </script>
+</body>
+</html>
